@@ -150,6 +150,43 @@ spec:
 ```
 {{</hint >}}
 
+The optional `categories` field adds the API to one or more
+[categories](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#categories).
+`kubectl get <category>` lists the resources of every API in a category.
+
+Crossplane always adds the `composite` category to the composite resource's
+CRD, so `kubectl get composite` lists every composite resource. Crossplane keeps
+the categories set in the XRD as well.
+
+For example, this XRD adds `XMyDatabase` to the
+{{<hover label="xrdCategories" line="11">}}databases{{</hover>}} category, so
+`kubectl get databases` lists it together with other APIs in that category.
+
+```yaml {label="xrdCategories",copy-lines="none"}
+apiVersion: apiextensions.crossplane.io/v1
+kind: CompositeResourceDefinition
+metadata:
+  name: mydatabases.example.org
+spec:
+  group: example.org
+  names:
+    kind: XMyDatabase
+    plural: mydatabases
+    categories:
+    - databases
+    # Removed for brevity
+```
+
+{{<hint "tip" >}}
+Prefer a category name that describes your APIs, like `databases`. Adding an
+API to the built-in `all` category changes what `kubectl get all` returns for
+everyone using the cluster.
+{{</hint >}}
+
+An XRD that offers claims also accepts `categories` in `claimNames`. Crossplane
+adds the `claim` category to the claim's CRD, so `kubectl get claim` lists every
+claim.
+
 <!-- vale Google.Headings = NO -->
 <!-- vale Microsoft.Headings = NO -->
 ### XRD versions
