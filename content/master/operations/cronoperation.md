@@ -233,9 +233,10 @@ Skip operations for:
 ### Time zones
 
 By default a CronOperation evaluates its schedule in the time zone of the
-Crossplane pod, which is UTC in most clusters. Set `timeZone` to an
-[IANA time zone](https://www.iana.org/time-zones) name to evaluate the schedule
-in that zone instead, the same way `timeZone` works on a Kubernetes CronJob.
+Crossplane pod, which is UTC in most clusters. Set `timeZone` to a name from the
+[time zone database](https://www.iana.org/time-zones), such as `Europe/Berlin`,
+to read the schedule in that zone instead, the same way `timeZone` works on
+a Kubernetes `CronJob`.
 
 ```yaml
 apiVersion: ops.crossplane.io/v1alpha1
@@ -254,12 +255,11 @@ spec:
           name: function-report
 ```
 
-Daylight saving time transitions in the configured zone are handled for you:
-the schedule keeps firing at the same wall-clock time without edits to the
-manifest.
+Crossplane handles daylight saving time changes in the configured zone: the
+schedule keeps running at the same local time without edits to the manifest.
 
 {{<hint "important">}}
-When `timeZone` is set the schedule can't carry a `TZ=` or `CRON_TZ=` prefix,
+When you set `timeZone`, the schedule can't carry a `TZ=` or `CRON_TZ=` prefix,
 and `Local` isn't accepted as a zone name. A zone the controller can't load
 sets the `ScheduleInvalid` condition on the CronOperation.
 {{</hint>}}
