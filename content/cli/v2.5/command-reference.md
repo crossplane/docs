@@ -11,7 +11,7 @@ description: "Command reference for the Crossplane CLI"
 <!-- vale Crossplane.Spelling = NO -->
 <!-- vale cli-docs = YES -->
 
-This documentation is for the `crossplane` CLI `v2.5.0`.
+This documentation is for the `crossplane` CLI `v2.5.1`.
 
 
 <!-- vale Google.Headings = NO -->
