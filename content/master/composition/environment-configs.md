@@ -4,7 +4,7 @@ weight: 75
 state: beta
 alphaVersion: "1.11"
 betaVersion: "1.18"
-description: "In-memory data stores for Compositions"
+description: "Data stores for Compositions"
 ---
 
 <!--
@@ -12,20 +12,22 @@ TODO: Add Policies
 -->
 
 
-A Crossplane EnvironmentConfig is a cluster-scoped, strongly typed,
+A Crossplane environment config is a
 [ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/)-like
-resource used by Compositions. Compositions can use the environment to store
-information from individual resources or to apply patches.
+resource that stores arbitrary key-value data. Unlike a ConfigMap, the values
+may be of any JSON type, including nested objects, arrays, numbers, and
+booleans. Environment configs come in two variants: the cluster-scoped
+`EnvironmentConfig` and the namespaced `NamespacedEnvironmentConfig`.
 
-Crossplane supports multiple `EnvironmentConfigs`, each acting as a unique
-data store.
+Compositions can use environment configs to vary behavior across environments,
+or to share data between resources. A composition can read data from environment
+configs and use it when composing resources, or export data to one or more
+environment config resources for other compositions to use.
 
-When Crossplane creates a composite resource, Crossplane merges all the
-EnvironmentConfigs referenced in the associated Composition and creates a unique
-in-memory environment for that composite resource.
-
-The composite resource can read and write data to their unique
-in-memory environment.
+Crossplane also uses the term _environment_ for an in-memory data store that
+exists for the duration of a single composition pipeline run. The environment is
+the data stored under the well-known `apiextensions.crossplane.io/environment`
+key in the context that Crossplane passes between composition functions.
 
 {{<hint "important" >}}
 The in-memory environment is unique to each composite resource.
@@ -39,14 +41,14 @@ environment.
 <!-- vale Google.Headings = YES -->
 <!-- vale Microsoft.Headings = YES -->
 
-An {{<hover label="env1" line="2">}}EnvironmentConfig{{</hover>}} has a single
+A NamespacedEnvironmentConfig and {{<hover label="env1" line="2">}}EnvironmentConfig{{</hover>}} have a single
 object field,
 {{<hover label="env1" line="5">}}data{{</hover>}}.
 
-An EnvironmentConfig supports any data inside the
+The resources support any data inside the
 {{<hover label="env1" line="5">}}data{{</hover>}} field.
 
-Here an example
+Following is an example
 {{<hover label="env1" line="2">}}EnvironmentConfig{{</hover>}}.
 
 ```yaml {label="env1"}
