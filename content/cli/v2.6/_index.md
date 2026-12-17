@@ -42,11 +42,25 @@ detects your operating system and CPU architecture and downloads the appropriate
 binary to the current directory. Note that it doesn't attempt to place the
 binary in your shell's `$PATH`, so you may want to move it.
 
+### Download the compressed file instead of the binary
+
+You can ask the install script to download and unpack the compressed file
+instead of the binary, which should save some bandwidth. Below is an example on
+how to do that:
+
+```shell
+curl -sfL "https://cli.crossplane.io/install.sh" | COMPRESSED=True sh
+```
+
 {{<expand "Manually install the Crossplane CLI" >}}
 
 If you don't want to run shell script you can manually download a binary from
 the Crossplane releases repository at
 https://cli.crossplane.io/stable/current/bin
+
+If you prefer to download a compressed file from the Crossplane releases
+repository, they're available at
+https://cli.crossplane.io/stable/current/bundle
 
 Move the binary to a location in your `$PATH`, for example `/usr/local/bin`.
 {{< /expand >}}
