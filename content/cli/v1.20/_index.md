@@ -45,6 +45,26 @@ how to do that:
 curl -sfL "https://cli.crossplane.io/install.sh" | COMPRESSED=True sh
 ```
 
+### Verify the checksum of the download
+
+Each binary and compressed file has a checksum file next to it. You can ask the
+install script to download them and verify the SHA-256 checksum of the download
+by setting `VERIFY_SHA=True`. The script stops with an error if the checksum
+doesn't match. Below is an example on how to do that:
+
+```shell
+curl -sfL "https://cli.crossplane.io/install.sh" | VERIFY_SHA=True sh
+```
+
+You can combine it with `COMPRESSED=True`. The script verifies the compressed
+file, unpacks it, and then verifies the binary it contained:
+
+```shell
+curl -sfL "https://cli.crossplane.io/install.sh" | COMPRESSED=True VERIFY_SHA=True sh
+```
+
+The script needs either `sha256sum` or `shasum` installed to verify checksums.
+
 {{<expand "Manually install the Crossplane CLI" >}}
 
 If you don't want to run shell script you can manually download a binary from 
