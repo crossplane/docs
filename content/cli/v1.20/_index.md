@@ -29,10 +29,10 @@ To download the latest version for your CPU architecture with the Crossplane
 install script.
 
 ```shell
-curl -sL "https://raw.githubusercontent.com/crossplane/crossplane/main/install.sh" | sh
+curl -sfL "https://cli.crossplane.io/install.sh" | sh
 ```
 
-[The script](https://raw.githubusercontent.com/crossplane/crossplane/main/install.sh)
+[The script](https://raw.githubusercontent.com/crossplane/cli/main/install.sh)
 detects your CPU architecture and downloads the latest stable release.
 
 ### Download the compressed file instead of the binary
