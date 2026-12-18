@@ -11,7 +11,7 @@ description: "Command reference for the Crossplane CLI"
 <!-- vale Crossplane.Spelling = NO -->
 <!-- vale cli-docs = YES -->
 
-This documentation is for the `crossplane` CLI `v2.6.0-rc.0.1226.g3a40d5c0`.
+This documentation is for the `crossplane` CLI `v2.7.0-rc.0.63.g01510c49`.
 
 
 <!-- vale Google.Headings = NO -->
@@ -4299,6 +4299,19 @@ directly, use `crossplane resource simulate`. The command simulates a claim as
 its composite resource, and lists its result under the claim's name. It
 simulates a claim or namespaced composite resource with no `metadata.namespace`
 in the current context's namespace, as `kubectl apply` would.
+
+The command renders each one with the Composition Crossplane would select for
+it: its XRD's `enforcedCompositionRef`, then its `compositionRef`, its
+`compositionSelector`, its XRD's `defaultCompositionRef`, then the only
+Composition of its type. A `compositionSelector` with no labels skips the
+`defaultCompositionRef`, as in Crossplane; Crossplane then picks any Composition
+of the type at random, so the simulation needs it to be the only one. A
+`compositionSelector` label with an empty value matches only a Composition
+carrying that label empty, as a Kubernetes label selector does. The command reads
+the composite's fields where its XRD's scope puts them: only under `spec` for a
+`LegacyCluster` XRD, as a v1 XRD is, otherwise under `spec.crossplane`, then
+`spec`.
+
 Functions come from the cluster. `--cache-dir` sets where the CLI caches
 provider package contents.
 
