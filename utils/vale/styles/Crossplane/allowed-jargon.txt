@@ -89,6 +89,7 @@ ReplicaSets
 RPC
 RPCs
 RSS
+RoleBinding
 runtimeClassName
 sandboxed
 SCSS
