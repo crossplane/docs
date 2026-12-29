@@ -850,56 +850,16 @@ resource. View the `Conditions` of a managed resource with
 Providers may define their own custom `Conditions`. 
 {{</hint >}}
 
+A `Condition`'s `Status` may also be `Unknown` when Crossplane can't determine
+the managed resource's state.
 
-### Available
-`Reason: Available` indicates the Provider created the managed resource and it's
-ready for use. 
 
-```yaml {copy-lines="none"}
-Conditions:
-  Type:                  Ready
-  Status:                True
-  Reason:                Available
-```
-### Creating
+### Synced
 
-`Reason: Creating` indicates the Provider is attempting to create the managed
-resource. 
+`Type: Synced` indicates whether Crossplane has reconciled the managed
+resource's desired state with its Provider.
 
-```yaml {copy-lines="none"}
-Conditions:
-  Type:                  Ready
-  Status:                False
-  Reason:                Creating
-```
-
-### Deleting
-`Reason: Deleting` indicates the Provider is attempting to delete the managed
-resource. 
-
-```yaml {copy-lines="none"}
-Conditions:
-  Type:                  Ready
-  Status:                False
-  Reason:                Deleting
-```
-
-<!-- vale off -->
-### ReconcilePaused
-<!-- vale on -->
-`Reason: ReconcilePaused` indicates the managed resource has a [Pause](#paused)
-annotation 
-
-```yaml {copy-lines="none"}
-Conditions:
-  Type:                  Synced
-  Status:                False
-  Reason:                ReconcilePaused
-```
-
-<!-- vale off -->
-### ReconcileError
-<!-- vale on -->
+#### ReconcileError
 `Reason: ReconcileError` indicates Crossplane encountered an error while
 reconciling the managed resource. The `Message:` value of the `Condition` helps
 identify the Crossplane error. 
@@ -912,7 +872,20 @@ Conditions:
 ```
 
 <!-- vale off -->
-### ReconcileSuccess
+#### ReconcilePaused
+<!-- vale on -->
+`Reason: ReconcilePaused` indicates the managed resource has a [Pause](#paused)
+annotation 
+
+```yaml {copy-lines="none"}
+Conditions:
+  Type:                  Synced
+  Status:                False
+  Reason:                ReconcilePaused
+```
+
+<!-- vale off -->
+#### ReconcileSuccess
 <!-- vale on -->
 `Reason: ReconcileSuccess` indicates the Provider created and is monitoring the 
 managed resource.
@@ -924,7 +897,44 @@ Conditions:
   Reason:                ReconcileSuccess
 ```
 
-### Unavailable
+### Ready
+
+`Type: Ready` indicates whether the managed resource is ready for use.
+
+#### Available
+`Reason: Available` indicates the Provider created the managed resource and it's
+ready for use. 
+
+```yaml {copy-lines="none"}
+Conditions:
+  Type:                  Ready
+  Status:                True
+  Reason:                Available
+```
+#### Creating
+
+`Reason: Creating` indicates the Provider is attempting to create the managed
+resource. 
+
+```yaml {copy-lines="none"}
+Conditions:
+  Type:                  Ready
+  Status:                False
+  Reason:                Creating
+```
+
+#### Deleting
+`Reason: Deleting` indicates the Provider is attempting to delete the managed
+resource. 
+
+```yaml {copy-lines="none"}
+Conditions:
+  Type:                  Ready
+  Status:                False
+  Reason:                Deleting
+```
+
+#### Unavailable
 `Reason: Unavailable` indicates Crossplane expects the managed resource to be 
 available, but the Provider reports the resource is unhealthy.
 
@@ -933,18 +943,6 @@ Conditions:
   Type:                  Ready
   Status:                False
   Reason:                Unavailable
-```
-
-### Unknown
-`Reason: Unknown` indicates the Provider has an unexpected error with the
-managed resource. The `conditions.message` provides more information on what
-went wrong. 
-
-```yaml {copy-lines="none"}
-Conditions:
-  Type:                  Unknown
-  Status:                False
-  Reason:                Unknown
 ```
 
 
