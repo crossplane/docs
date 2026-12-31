@@ -273,6 +273,15 @@ The `crossplane-admin` ClusterRole has the following permissions:
     events
   * ability to bind RBAC roles to other entities. 
 <!-- vale Crossplane.Spelling = YES -->
+
+{{< hint "warning" >}}
+Only grant `crossplane-admin` to trusted platform team members. Full access to
+Secrets and packages effectively makes someone a cluster administrator.
+
+Read [Choose a role]({{<ref "#choose-a-role">}}) for when to use this role and
+how to grant less access.
+{{< /hint >}}
+
 View the full RBAC policy with 
 
 ```shell
@@ -286,6 +295,14 @@ The `crossplane-edit` ClusterRole has the following permissions:
   * full access to all Crossplane types
   * full access to all secrets (even those unrelated to Crossplane)
   * read-only access to all namespaces and events (even those unrelated to Crossplane).
+
+{{< hint "warning" >}}
+Only grant `crossplane-edit` to trusted platform team members. Full access to
+Secrets and packages effectively makes someone a cluster administrator.
+
+Read [Choose a role]({{<ref "#choose-a-role">}}) for when to use this role and
+how to grant less access.
+{{< /hint >}}
 
 View the full RBAC policy with 
 
@@ -305,6 +322,59 @@ View the full RBAC policy with
 ```shell
 kubectl describe clusterrole crossplane-view
 ```
+
+#### Choose a role
+
+Grant the role that matches what someone needs to do:
+
+{{< table >}}
+| Someone needs to | Grant |
+| --- | --- |
+| Use one API in one namespace | A [ClusterRole for that API]({{<ref "#grant-access-to-one-api">}}) |
+| View Crossplane resources, but not Secrets | `crossplane-view` |
+| Set up and run Crossplane | `crossplane-edit` |
+| Set up and run Crossplane, manage namespaces and grant access to other people | `crossplane-admin` |
+{{< /table >}}
+
+Both `crossplane-edit` and `crossplane-admin` effectively grant cluster
+administrator access, so be careful who you give them to. Read the Kubernetes
+[RBAC good practices](https://kubernetes.io/docs/concepts/security/rbac-good-practices/#privilege-escalation-risks)
+for guidance on granting powerful permissions.
+
+##### Grant access to one API
+
+The RBAC manager creates ClusterRoles for each CompositeResourceDefinition:
+
+* `crossplane:composite:<xrd_name>:aggregate-to-edit` allows creating and
+  managing the composite resource
+* `crossplane:composite:<xrd_name>:aggregate-to-view` allows reading it
+
+Use a RoleBinding to grant one of these ClusterRoles in a single namespace. For
+example, allow the user `jane` to manage `buckets.example.org` composite
+resources in the `team-a` namespace:
+
+```shell
+kubectl create rolebinding bucket-editor \
+  --clusterrole=crossplane:composite:buckets.example.org:aggregate-to-edit \
+  --user=jane \
+  --namespace=team-a
+```
+
+Jane can now manage buckets in `team-a` and nothing else.
+
+##### Create your own roles
+
+If you create your own roles, only allow trusted platform team members to do the
+following. Anyone who can do one of these is effectively a cluster
+administrator:
+
+* Install packages or configure how they run. Providers and Functions run inside
+  the control plane. Configurations add CompositeResourceDefinitions and
+  Compositions to it.
+* Write CompositeResourceDefinitions or Compositions. Crossplane uses its own
+  permissions to create the resources a Composition describes. Those can include
+  resources the author isn't allowed to create directly.
+* Set up provider credentials. This requires access to Secrets.
 
 ## Leader election
 
